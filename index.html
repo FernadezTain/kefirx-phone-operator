@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FernieX | Оформление номера</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <div class="logo">FernieX <span class="accent">Mobile</span></div>
+        </header>
+
+        <section id="step-welcome" class="step active">
+            <div class="content-box">
+                <h1>Оформление<br>эксклюзивного номера</h1>
+                <p class="subtitle">Создай свой уникальный стиль связи</p>
+                <button class="btn-primary" onclick="goToStep('step-generator')">Оформить номер</button>
+            </div>
+        </section>
+
+        <section id="step-generator" class="step">
+            <div class="content-box">
+                <h2>Выберите номер телефона</h2>
+                
+                <div class="slots-container">
+                    <div class="slot-digit" id="d1">-</div>
+                    <div class="slot-digit" id="d2">-</div>
+                    <div class="slot-digit" id="d3">-</div>
+                    <div class="slot-digit" id="d4">-</div>
+                    <div class="slot-digit" id="d5">-</div>
+                    <div class="slot-digit" id="d6">-</div>
+                    <div class="slot-digit" id="d7">-</div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-secondary" onclick="generateNumber()" id="btn-gen">Сгенерировать</button>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn-text" onclick="resetAndBack()">Назад</button>
+                    <button class="btn-primary" id="btn-continue" onclick="goToStep('step-operators')" disabled>Продолжить</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-operators" class="step">
+            <div class="content-box wide">
+                <h2>Выберите оператора</h2>
+                <div class="current-number-display">
+                    Ваш номер: <span id="display-number" class="accent-text">...</span>
+                </div>
+                
+                <div id="operators-list" class="operators-grid">
+                    </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn-text" onclick="goToStep('step-generator')">Назад</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-final" class="step">
+            <div class="content-box">
+                <div class="success-icon">✓</div>
+                <h2>Почти готово!</h2>
+                <p>Осталось подтвердить получение номера и проверить его наличие в боте.</p>
+                
+                <div class="summary-card">
+                    <div class="summary-row">
+                        <span>Номер:</span>
+                        <span id="final-number" class="white"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Оператор:</span>
+                        <span id="final-operator" class="white"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Тариф:</span>
+                        <span id="final-tariff" class="white"></span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="btn-telegram">Проверить и получить</button>
+                <button class="btn-text" style="margin-top: 15px;" onclick="goToStep('step-operators')">Назад</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026. Все права защищены сервисом FernieX</p>
+        <p>Номера и операторы являются игровой системой и не имеют никакого отношения к реальным операторам и номерам</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
